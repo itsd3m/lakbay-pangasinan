@@ -1,0 +1,71 @@
+/*
+ * Design tokens — the single source of truth for colour, type, spacing and shape.
+ * Components never use raw hex values; they reference these variables.
+ * The same values are listed in src/components/atoms/ColorTokens/tokens.ts for documentation.
+ */
+:root {
+  /* Brand */
+  --color-primary: #1e3a64; /* Capitol navy: buttons, links, headings accents */
+  --color-primary-hover: #172e50;
+  --color-primary-soft: #e3e9f3;
+  --color-accent: #c8962e; /* Gold: decoration only, never body text */
+  --color-accent-text: #8a5f0c; /* Gold that passes 4.5:1 on white */
+  --color-accent-soft: #f7ebd3;
+
+  /* Neutrals */
+  --color-ink: #121c2e; /* headings */
+  --color-body: #4a5568; /* paragraphs */
+  --color-muted: #5f6b80; /* captions, meta */
+  --color-border: #dfe5ee;
+  --color-surface: #ffffff;
+  --color-background: #f5f7fb;
+  --color-inverse: #ffffff;
+
+  /* Categories */
+  --color-natural: #1f7a4f;
+  --color-natural-soft: #e2f2ea;
+  --color-historical: #1e3a64;
+  --color-historical-soft: #e3e9f3;
+  --color-religious: #8a5f0c;
+  --color-religious-soft: #f7ebd3;
+
+  /* Typography — fluid sizes grow smoothly from phone to desktop */
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, 'Times New Roman', serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.5rem + 1.8vw, 2.75rem);
+  --text-display: clamp(2.25rem, 1.6rem + 3.2vw, 4rem);
+  --leading-tight: 1.15;
+  --leading-normal: 1.6;
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-section: clamp(3rem, 2rem + 4vw, 5.5rem);
+
+  /* Shape & depth */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(18 28 46 / 0.06), 0 1px 3px rgb(18 28 46 / 0.08);
+  --shadow-md: 0 10px 30px -12px rgb(18 28 46 / 0.25);
+
+  /* Layout */
+  --container: 72rem;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --header-height: 4rem;
+  --tap-target: 2.75rem; /* 44px minimum touch target */
+  --focus-ring: 0 0 0 3px var(--color-surface), 0 0 0 5px var(--color-primary);
+}

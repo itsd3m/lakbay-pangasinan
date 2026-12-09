@@ -1,4 +1,22 @@
-# Lakbay Pangasinan
+# The Pangasinan Heritage Digital Showcase
+
+| | |
+|---|---|
+| **Project title** | The Pangasinan Heritage Digital Showcase (Lakbay Pangasinan) |
+| **Student name** | Ofiaza, Denmark |
+| **Selected framework** | Next.js 14 (App Router), Static Site Generation |
+| **Live website** | [https://itsd3m.github.io/lakbay-pangasinan/](https://itsd3m.github.io/lakbay-pangasinan/) |
+
+The showcase website is in [`showcase/`](showcase/) and is deployed to GitHub Pages by
+[`.github/workflows/deploy-showcase.yml`](.github/workflows/deploy-showcase.yml). Its component library follows Atomic Design
+(atoms, molecules, organisms) and can be browsed on the live site at `/design-system/`.
+
+The rest of this repository is the full Lakbay Pangasinan project: the Android app (Activity 3, `apps/mobile`), a web app with a
+staff dashboard (`apps/web`) and the API they share (`apps/api`).
+
+---
+
+## Lakbay Pangasinan (full project)
 
 *Heritage & travel guide.* A web app, an Android/iOS app and a shared API for discovering the heritage of Pangasinan — historic landmarks,
 pilgrimage churches and natural wonders — with visitor guides, a trip planner and an inquiry inbox for staff.

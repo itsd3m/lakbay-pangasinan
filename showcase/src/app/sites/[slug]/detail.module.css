@@ -1,0 +1,137 @@
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-5) 0 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.breadcrumb li + li::before {
+  content: '/';
+  margin-right: var(--space-2);
+  color: var(--color-border);
+}
+.breadcrumb a {
+  display: inline-block;
+  padding-block: 0.6rem; /* comfortable tap height */
+  font-weight: 600;
+}
+.breadcrumb [aria-current] {
+  padding-block: 0.6rem;
+}
+
+.header {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-4) var(--space-5);
+}
+.location {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+/* Photo is edge to edge on phones, rounded inside the page width from tablet up */
+.figure {
+  margin-inline: calc(var(--gutter) * -1);
+}
+.photo {
+  max-height: 36rem;
+}
+.credit {
+  padding: var(--space-2) var(--gutter) 0;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.credit a {
+  color: inherit;
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+.story {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+.lead {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+.tipsTitle {
+  margin-top: var(--space-4);
+}
+.tips {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.tips li::marker {
+  color: var(--color-accent);
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-4);
+  align-self: start;
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.factList {
+  display: grid;
+  gap: var(--space-4);
+}
+.fact dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--color-ink);
+}
+.fact dt svg {
+  color: var(--color-accent-text);
+}
+.fact dd {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.related {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  .figure {
+    margin-inline: 0;
+  }
+  .photo {
+    border-radius: var(--radius-lg);
+  }
+  .credit {
+    padding-inline: 0;
+  }
+}
+
+/* Desktop: story and the "Plan your visit" panel side by side; the panel stays in view while scrolling */
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: var(--space-7);
+  }
+  .facts {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+  }
+}

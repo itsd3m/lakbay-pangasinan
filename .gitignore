@@ -23,3 +23,8 @@ apps/mobile/android/
 apps/mobile/ios/
 
 npm-debug.log*
+
+# Activity work files (photos downloaded for the showcase, packaged submissions)
+showcase-photos/
+submissions/
+export-photos.ps1

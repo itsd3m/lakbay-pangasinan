@@ -1,0 +1,133 @@
+/* The card measures its own width (container query), not the screen width,
+   so the same card works in a 1-, 2- or 3-column grid or a full-width feature slot. */
+.card {
+  container-type: inline-size;
+  height: 100%;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+.inner:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+/* Show the focus ring on the whole card when its link is focused */
+.inner:has(.link:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+.media img {
+  transition: transform 400ms ease;
+}
+.inner:hover .media img {
+  transform: scale(1.04);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 0.125rem var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  background: var(--color-historical-soft);
+  color: var(--color-historical);
+}
+.badge[data-category='NATURAL'] {
+  background: var(--color-natural-soft);
+  color: var(--color-natural);
+}
+.badge[data-category='RELIGIOUS'] {
+  background: var(--color-religious-soft);
+  color: var(--color-religious);
+}
+
+.title {
+  margin-top: var(--space-1);
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+.link:focus-visible {
+  box-shadow: none;
+}
+/* Stretched link: makes the whole card clickable */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Wide container (feature slot, tablet single column): photo left, text right */
+@container (min-width: 36rem) {
+  .inner {
+    flex-direction: row;
+  }
+  .media {
+    flex: 0 0 48%;
+    aspect-ratio: auto !important;
+    min-height: 100%;
+  }
+  .body {
+    justify-content: center;
+    padding: var(--space-6);
+  }
+  .summary {
+    -webkit-line-clamp: 4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner:hover {
+    transform: none;
+  }
+  .inner:hover .media img {
+    transform: none;
+  }
+}

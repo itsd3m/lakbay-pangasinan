@@ -1,0 +1,62 @@
+.form {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* Narrow container (phones): input above a full-width button */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.input {
+  width: 100%;
+  min-height: var(--tap-target);
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 1rem; /* 16px stops iOS from zooming in on focus */
+}
+.input::placeholder {
+  color: var(--color-muted);
+}
+.input:focus-visible {
+  border-color: var(--color-primary);
+}
+
+.lg .input {
+  min-height: 3.25rem;
+  padding-inline: var(--space-5);
+}
+
+/* Wide enough container: input and button side by side */
+@container (min-width: 26rem) {
+  .row {
+    flex-direction: row;
+    padding: var(--space-1);
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-pill);
+  }
+  .row:focus-within {
+    border-color: var(--color-primary);
+  }
+  .input,
+  .input:focus-visible {
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .button {
+    flex-shrink: 0;
+  }
+}

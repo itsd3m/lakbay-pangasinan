@@ -1,0 +1,7 @@
+.header {
+  padding-block: var(--space-7) var(--space-6);
+}
+.header > div {
+  display: grid;
+  gap: var(--space-3);
+}

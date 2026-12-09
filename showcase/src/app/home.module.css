@@ -1,0 +1,148 @@
+/* Hero: full-bleed photo with text over a dark gradient. Mobile first: text sits at the bottom. */
+.hero {
+  position: relative;
+  display: grid;
+  min-height: min(82svh, 44rem);
+  overflow: hidden;
+  background: var(--color-primary);
+}
+.heroImage {
+  position: absolute !important;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto !important;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(18 28 46 / 0.25) 0%, rgb(18 28 46 / 0.55) 45%, rgb(18 28 46 / 0.9) 100%);
+}
+.heroContent {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: end;
+  gap: var(--space-4);
+  padding-block: var(--space-8) var(--space-7);
+}
+.heroSearch {
+  max-width: 36rem;
+  margin-top: var(--space-2);
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.categories {
+  background: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+}
+.categoryList {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.categoryLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 100%;
+  min-height: 5rem;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.categoryLink:hover {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+}
+.categoryIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-md);
+  background: var(--color-historical-soft);
+  color: var(--color-historical);
+}
+.categoryLink[data-category='NATURAL'] .categoryIcon {
+  background: var(--color-natural-soft);
+  color: var(--color-natural);
+}
+.categoryLink[data-category='RELIGIOUS'] .categoryIcon {
+  background: var(--color-religious-soft);
+  color: var(--color-religious);
+}
+.categoryName {
+  display: block;
+  font-weight: 800;
+  font-size: var(--text-lg);
+}
+.categoryDesc {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.categoryArrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.travel {
+  display: grid;
+  gap: var(--space-5);
+  padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+  border-radius: var(--radius-lg);
+  background: var(--color-accent-soft);
+}
+.tips {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tips li {
+  display: flex;
+  gap: var(--space-3);
+  color: var(--color-ink);
+}
+.tips svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--color-accent-text);
+}
+
+@media (min-width: 48rem) {
+  .heroContent {
+    align-content: center;
+  }
+  .heroContent > * {
+    max-width: 40rem;
+  }
+  .hero::after {
+    background: linear-gradient(90deg, rgb(18 28 46 / 0.88) 0%, rgb(18 28 46 / 0.6) 50%, rgb(18 28 46 / 0.15) 100%);
+  }
+  .categoryList {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .travel {
+    grid-template-columns: 1fr 1.6fr;
+    align-items: start;
+  }
+}

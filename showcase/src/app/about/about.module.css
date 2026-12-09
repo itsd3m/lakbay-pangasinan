@@ -1,0 +1,37 @@
+.page {
+  display: grid;
+  gap: var(--space-7);
+  max-width: 52rem;
+  padding-top: var(--space-7);
+}
+.header,
+.block {
+  display: grid;
+  gap: var(--space-4);
+}
+.list,
+.credits {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.list li::marker,
+.credits li::marker {
+  color: var(--color-accent);
+}
+.list strong,
+.credits strong {
+  color: var(--color-ink);
+}
+.credits {
+  font-size: var(--text-sm);
+}
+.credits a {
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

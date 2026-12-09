@@ -1,0 +1,59 @@
+{
+  "hundred-islands-national-park": {
+    "width": 1200,
+    "height": 802,
+    "color": "rgb(200 216 232)",
+    "credit": "Photo: Elmer nev valenzuela / Wikimedia Commons / CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Hundred_Island_National_Park,_Pangasinan.jpg"
+  },
+  "cape-bolinao-lighthouse": {
+    "width": 1200,
+    "height": 1600,
+    "color": "rgb(136 184 248)",
+    "credit": "Photo: KisekiLacroix / Wikimedia Commons / CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Bolinao_Lighthouse_002.JPG",
+    "position": "center 18%"
+  },
+  "balungao-hot-spring": {
+    "width": 1200,
+    "height": 900,
+    "color": "rgb(200 232 232)",
+    "credit": "Photo: Ramon FVelasquez / Wikimedia Commons / CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Balunaojf6134_01.JPG"
+  },
+  "manaoag-church": {
+    "width": 1200,
+    "height": 900,
+    "color": "rgb(168 168 184)",
+    "credit": "Photo: LMP 2001 / Wikimedia Commons / CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Manaoag_Basilica_2023-11-01.jpg"
+  },
+  "pangasinan-provincial-capitol": {
+    "width": 1200,
+    "height": 900,
+    "color": "rgb(88 88 88)",
+    "credit": "Photo: Patrick Roque / Wikimedia Commons / CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Pangasinan_Capitol_(Lingayen,_Pangasinan)(2018-02-25).jpg"
+  },
+  "st-james-the-great-church-bolinao": {
+    "width": 1200,
+    "height": 674,
+    "color": "rgb(248 248 248)",
+    "credit": "Photo: Elmer B. Domingo / Wikimedia Commons / CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Bolinao_Church_in_Pangasinan_2.jpg"
+  },
+  "calasiao-church": {
+    "width": 1200,
+    "height": 900,
+    "color": "rgb(104 152 232)",
+    "credit": "Photo: Patrickroque01 / Wikimedia Commons / CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Saints_Peter_and_Paul_Parish_Church_Calasiao_(Mamaradlo,_Calasiao,_Pangasinan;_02-24-2023).jpg"
+  },
+  "manleluag-spring": {
+    "width": 1200,
+    "height": 900,
+    "color": "rgb(216 232 248)",
+    "credit": "Photo: Ramon FVelasquez / Wikimedia Commons / CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Mangatarem,Pangasinanjf7091_09.JPG"
+  }
+}
