@@ -1,0 +1,17 @@
+# Local PostgreSQL for development. Optional: you can also install PostgreSQL directly.
+# Start:  docker compose up -d     Stop: docker compose down
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: heritage
+      POSTGRES_PASSWORD: heritage
+      POSTGRES_DB: pangasinan_heritage
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

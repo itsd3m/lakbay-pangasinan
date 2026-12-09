@@ -1,0 +1,32 @@
+# Render Blueprint — free plan: the API only.
+# The database is on Neon (free) and the website is on Vercel (free); see docs/DEPLOYMENT.md.
+# In Render: New → Blueprint → pick this repository, then fill in the values marked sync:false.
+services:
+  - type: web
+    name: lakbay-pangasinan-api
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --workspace @ph/api --workspace @ph/shared --include-workspace-root --include=dev && npm run build -w @ph/api
+    # Applies any new database migrations, then starts the server.
+    startCommand: npm run db:migrate:prod -w @ph/api && npm run start -w @ph/api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false # Neon connection string (must end with ?sslmode=require)
+      - key: CORS_ORIGINS
+        sync: false # your Vercel address, e.g. https://lakbay-pangasinan.vercel.app
+      # The website reaches the API through Vercel (same address), so the staff cookie is first-party.
+      - key: COOKIE_SECURE
+        value: true
+      - key: COOKIE_SAMESITE
+        value: lax
+      # Visitor → Vercel → Render's load balancer → this server.
+      - key: TRUST_PROXY
+        value: 2
+      - key: LOG_LEVEL
+        value: info
